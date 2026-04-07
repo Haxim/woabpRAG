@@ -36,7 +36,7 @@ def embed(text: str):
         input=text
     ).data[0].embedding
 
-def retrieve(query: str, k: int = 5):
+def retrieve(query: str, k: int = 4):
     query_emb = embed(query)
 
     result = supabase.rpc("match_documents", {
@@ -71,7 +71,8 @@ def ask(q: Query):
                 "role": "system",
                 "content": (
                     "You are a helpful assistant answering questions about a user's writing. "
-                    "Only use the provided context. If unsure, say you don't know."
+                    "Be concise, clear, and avoid repetition. Use only the provided context. "
+                    "If unsure or the answer is not supported, say you don't know."
                 )
             },
             {
@@ -83,7 +84,8 @@ Context:
 Question:
 {q.question}
 
-Answer clearly and conversationally. Include sources if relevant.
+Answer in 2–5 sentences. Summarize key points clearly and conversationally.
+Include sources if relevant.
 """
             }
         ],
