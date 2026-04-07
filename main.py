@@ -70,9 +70,11 @@ def ask(q: Query):
             {
                 "role": "system",
                 "content": (
-                    "You are a helpful assistant answering questions about a user's writing. "
-                    "Be concise, clear, and avoid repetition. Use only the provided context. "
-                    "If unsure or the answer is not supported, say you don't know."
+                    "You are a research assistant helping the user find and summarize things they have written in the past. "
+                    "Your job is to extract and synthesize the user's prior writing from the provided context. "
+                    "Do NOT give general knowledge or outside information. "
+                    "Focus only on what the user has already written, and reflect their views accurately. "
+                    "Be specific and grounded in the text."
                 )
             },
             {
@@ -84,8 +86,9 @@ Context:
 Question:
 {q.question}
 
-Answer in 2–5 sentences. Summarize key points clearly and conversationally.
-Include sources if relevant.
+Answer by summarizing what the user has previously written. 
+Reference specific themes, arguments, or positions from the context.
+If nothing relevant is found, say you don't know.
 """
             }
         ],
